@@ -10,7 +10,7 @@ where:
   - SLUG_PATTERN, NAMESPACED_SLUG_PATTERN, SEMVER_PATTERN, CONFIG_KEY_PATTERN — the rules it judges them by
 docs:
   - docs/overview.md
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 # What a package tells the registry
@@ -226,6 +226,18 @@ nothing to compare against, because there is no second source.
   arrives as `string` puts the author back to typing `2026-10-16` by hand
 - verify: unit
 
+### AC-18 — A node's search words are carried as declared
+
+- **Given** a node that declares search words, each in one or more languages, and a
+  node that declares none
+- **When** the manifest is built
+- **Then** the words arrive as declared, in their order and with every language
+- **And** the node that declares none carries no `keywords`
+- **Because** the words are how an author who does not know a node's name finds it —
+  "Schleife" or "for each" for an iterator — and they reach the palette through
+  nothing but this envelope
+- verify: unit
+
 ## Elsewhere
 
 - **The image files themselves** — which are collected and how they reach the build —
@@ -288,3 +300,8 @@ nothing to compare against, because there is no second source.
   - The registry's own schema refuses a setting type it does not list, so a package
     declaring either is refused on upload until the registry learns both. This spec
     promises only that they travel.
+- [IN-122](https://linear.app/revenexx/issue/IN-122) — a node may declare words to be
+  found by: AC-18
+  - The registry's own schema refuses a key it does not list, so a package declaring
+    `keywords` is refused on upload until the registry accepts it. This spec promises
+    only that the words travel; what the palette does with them is the studio's.

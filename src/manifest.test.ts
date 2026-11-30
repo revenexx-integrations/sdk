@@ -445,3 +445,16 @@ test('buildManifest carries a date and a datetime setting with the type they wer
   );
   assert.equal(manifest.nodes[0]?.config?.[0]?.expressionAllowed, true);
 });
+
+// AC-18 — A node's search words are carried as declared
+test('buildManifest carries declared keywords in every language and invents none [@spec:package-manifest:AC-18]', () => {
+  const keywords = [{ en: 'loop', de: 'Schleife' }, { en: 'for each', de: 'für jeden' }, 'repeat'];
+  const searchable: INode = {
+    ...fakeNode,
+    description: { ...fakeNode.description, slug: 'test:searchable', keywords },
+  };
+  const manifest = buildManifest([searchable, nodeWith('test:plain')]);
+
+  assert.deepEqual(manifest.nodes[0]?.keywords, keywords);
+  assert.equal('keywords' in (manifest.nodes[1] ?? {}), false);
+});
