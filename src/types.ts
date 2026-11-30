@@ -323,6 +323,14 @@ export interface INodeDescription {
    * order between packages is the editor's.
    */
   paletteOrder?: number;
+  /**
+   * Words an author might search for when they do not know the node's name,
+   * e.g. `[{ en: 'loop', de: 'Schleife' }, { en: 'repeat', de: 'wiederholen' }]`
+   * on an iterator. Optional and never drawn; meant for the palette's search,
+   * which the studio decides. A word belongs here only when it says what the
+   * node does and its name and description do not already carry it.
+   */
+  keywords?: LocalizedString[];
   /** Associated images (screenshots, logos, banners) shipped with the package. */
   images?: IImage[];
   inputs: Record<string, IInputPort>;
