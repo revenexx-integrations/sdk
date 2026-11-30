@@ -1,5 +1,11 @@
 # @revenexx/integrations-node-sdk
 
+## 3.7.0
+
+### Minor Changes
+
+- a71d99d: A node may declare `keywords`: words an author might search for without knowing the node's name, such as "loop" or "Schleife" on an iterator, each as a `LocalizedString`. They are never drawn and are meant for the studio's palette search. The registry refuses the key on upload until it lists it.
+
 ## 3.6.0
 
 ### Minor Changes
