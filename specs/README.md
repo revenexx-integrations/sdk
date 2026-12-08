@@ -60,6 +60,8 @@ What stays out is the machinery behind the name — that is `docs/`, and
   of the store this package does *not* hold
 - [`unresolved-settings.md`](unresolved-settings.md) — whether a setting's placeholder
   found nothing in this record, which a list node needs before it drops an empty filter
+- [`run-market.md`](run-market.md) — the market of the run a step belongs to, which a
+  node that works per market asks before it falls back to its credential's
 
 ### What a built package hands over
 
@@ -97,10 +99,11 @@ at, which is why neither could be backfilled.
   `INodeContext` and `ICredential` guarantee whoever implements them, the iteration
   capability, and the *Key design constraints* in [`../CLAUDE.md`](../CLAUDE.md) that
   read as promises today while living in a file nothing enforces. The largest promise
-  surface in the vertical. Two members of the run context are carved out of this row,
+  surface in the vertical. Three members of the run context are carved out of this row,
   because they are the ones with tests to point at: the state store, promised in
   [workflow-state.md](workflow-state.md), and the settings that found nothing, in
-  [unresolved-settings.md](unresolved-settings.md); the signal, the secrets and the
+  [unresolved-settings.md](unresolved-settings.md), and the run's market, in
+  [run-market.md](run-market.md); the signal, the secrets and the
   credentials a run is handed are still here.
 - **The `rvnxx-nodes` CLI** — which every node package's build runs, and which has no
   test file at all.
@@ -323,6 +326,7 @@ name they are holding.
 | `INode.loadOptions` | [author-time-resolution.md](author-time-resolution.md) |
 | `INode.resolveConfigSchema` | [author-time-resolution.md](author-time-resolution.md) |
 | `INode.resolveOutputs` | [author-time-resolution.md](author-time-resolution.md) |
+| `INodeContext.run` | [run-market.md](run-market.md) |
 | `INodeContext.state` | [workflow-state.md](workflow-state.md) |
 | `INodeContext.unresolvedSettings` | [unresolved-settings.md](unresolved-settings.md) |
 | `INodeState` | [workflow-state.md](workflow-state.md) |
@@ -347,6 +351,7 @@ name they are holding.
 | `readArrayBuffer` | [response-reading.md](response-reading.md) |
 | `readJsonOrText` | [response-reading.md](response-reading.md) |
 | `readText` | [response-reading.md](response-reading.md) |
+| `runMarket` | [run-market.md](run-market.md) |
 | `RetryableError` | [retrying-an-operation.md](retrying-an-operation.md) |
 | `retryConfigFields` | [request-budget.md](request-budget.md), [offered-settings.md](offered-settings.md) |
 | `safeFetch` | [ssrf-guard.md](ssrf-guard.md), [redirect-following.md](redirect-following.md), [request-budget.md](request-budget.md) |

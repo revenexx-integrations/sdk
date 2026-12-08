@@ -381,6 +381,21 @@ export interface INodeContext {
    * {@link wasUnresolved} rather than reading it directly.
    */
   unresolvedSettings?: ReadonlySet<string>;
+  /**
+   * The run this step belongs to, as far as a node may know it (IN-187).
+   * Absent where the engine predates it, so ask through {@link runMarket}
+   * rather than reading it directly.
+   */
+  run?: INodeRun;
+}
+
+/** What a node may know about the run it is a step of. */
+export interface INodeRun {
+  /**
+   * The market the run works for, as a lowercase code (`de`, `se`); `null`
+   * when the run is global. Set by whoever started the run, not by the node.
+   */
+  readonly market: string | null;
 }
 
 /**

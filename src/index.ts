@@ -32,4 +32,5 @@ export type { CredentialUse, CredentialUseReporter } from './credentialUse.js';
 export * from './retry.js';
 export * from './manifest.js';
 export * from './credentials.js';
+export * from './run.js';
 export * from './unresolved.js';
