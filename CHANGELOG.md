@@ -1,5 +1,11 @@
 # @revenexx/integrations-node-sdk
 
+## 3.9.0
+
+### Minor Changes
+
+- bc281e7: A node may declare a `tagline`: one line, about 80 characters, that tells it apart from its neighbours in the palette, as a `LocalizedString`. The studio shows it instead of the description where an author picks a node. The registry refuses the key on upload until it lists it.
+
 ## 3.8.0
 
 ### Minor Changes
