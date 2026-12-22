@@ -458,3 +458,16 @@ test('buildManifest carries declared keywords in every language and invents none
   assert.deepEqual(manifest.nodes[0]?.keywords, keywords);
   assert.equal('keywords' in (manifest.nodes[1] ?? {}), false);
 });
+
+// AC-19 — A node's tagline is carried as declared
+test('buildManifest carries a declared tagline in every language and invents none [@spec:package-manifest:AC-19]', () => {
+  const tagline = { en: 'Lists the requests in a desk queue', de: 'Listet die Anfragen einer Queue' };
+  const tagged: INode = {
+    ...fakeNode,
+    description: { ...fakeNode.description, slug: 'test:tagged', tagline },
+  };
+  const manifest = buildManifest([tagged, nodeWith('test:plain')]);
+
+  assert.deepEqual(manifest.nodes[0]?.tagline, tagline);
+  assert.equal('tagline' in (manifest.nodes[1] ?? {}), false);
+});

@@ -56,7 +56,8 @@ Static metadata about the node. Read at registry build time — never at runtime
 | `version` | `string` | Semver string |
 | `category` | `NodeCategory` | `trigger \| action \| transform \| control \| io` |
 | `name` | `LocalizedString` | Display name |
-| `description` | `LocalizedString?` | Optional longer description |
+| `description` | `LocalizedString?` | What the node does, in full. Shown where the node is used, and in the palette when there is no `tagline` |
+| `tagline` | `LocalizedString?` | One line, about 80 characters, that tells the node apart from its neighbours. The palette shows it instead of the description |
 | `keywords` | `LocalizedString[]?` | Words an author might search for without knowing the node's name — `loop`, `Schleife` on an iterator. Never drawn; meant for the studio's palette search |
 | `icon` | `string?` | A Lucide name, `lucide:<kebab-name>` as listed on lucide.dev, e.g. `lucide:cloud-download`. The studio draws it as named; a name it cannot draw becomes a generic box |
 | `inputs` | `Record<string, IInputPort>` | Named input ports. Single-input nodes use the conventional key `'in'` |
