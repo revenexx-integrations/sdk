@@ -303,7 +303,20 @@ export interface INodeDescription {
   version: string;
   category: NodeCategory;
   name: LocalizedString;
+  /**
+   * What the node does, in full: what it reads and writes, how it pages, what it
+   * retries, which rights it needs. The studio shows it where the node is used, and
+   * in the palette only when the node declares no `tagline`.
+   */
   description?: LocalizedString;
+  /**
+   * One line that tells the node apart from its neighbours in the same palette
+   * folder, e.g. `{ en: 'Lists the requests in a desk queue', de: 'Listet die
+   * Anfragen einer Queue' }`. Optional; the palette shows it instead of the
+   * description, whose full text the search still matches. The registry takes up
+   * to 160 characters; aim for about 80, one line in the palette.
+   */
+  tagline?: LocalizedString;
   /** A Lucide icon name, `lucide:<kebab-name>` as listed on lucide.dev (e.g. `lucide:globe`). The studio draws it as named; a name it cannot draw becomes a generic box. */
   icon?: string;
   /**

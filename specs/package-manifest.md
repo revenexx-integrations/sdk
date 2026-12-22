@@ -10,7 +10,7 @@ where:
   - SLUG_PATTERN, NAMESPACED_SLUG_PATTERN, SEMVER_PATTERN, CONFIG_KEY_PATTERN — the rules it judges them by
 docs:
   - docs/overview.md
-updated: 2026-11-30
+updated: 2026-12-22
 ---
 
 # What a package tells the registry
@@ -238,6 +238,18 @@ nothing to compare against, because there is no second source.
   nothing but this envelope
 - verify: unit
 
+### AC-19 — A node's tagline is carried as declared
+
+- **Given** a node that declares a tagline in one or more languages, and a node that
+  declares none
+- **When** the manifest is built
+- **Then** the tagline arrives as declared, with every language
+- **And** the node that declares none carries no `tagline`
+- **Because** the tagline is the one line the palette shows for a node, where the
+  description is too long to scan, and it reaches the palette through nothing but this
+  envelope
+- verify: unit
+
 ## Elsewhere
 
 - **The image files themselves** — which are collected and how they reach the build —
@@ -305,3 +317,8 @@ nothing to compare against, because there is no second source.
   - The registry's own schema refuses a key it does not list, so a package declaring
     `keywords` is refused on upload until the registry accepts it. This spec promises
     only that the words travel; what the palette does with them is the studio's.
+- [IN-250](https://linear.app/revenexx/issue/IN-250) — a node may declare one line for the
+  palette: AC-19
+  - The registry's own schema refuses a key it does not list, so a package declaring
+    `tagline` is refused on upload until the registry accepts it. This spec promises only
+    that the line travels; what the palette shows is the studio's.
